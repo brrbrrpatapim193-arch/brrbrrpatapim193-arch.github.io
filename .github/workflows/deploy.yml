@@ -1,0 +1,75 @@
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env:
+      # Configure these under Settings -> Secrets and variables -> Actions -> Variables.
+      # Project site default: https://<owner>.github.io/<repo>/ (BASE_PATH=/<repo>/).
+      # User site or custom domain: set BASE_PATH=/ and SITE_URL=https://your-domain.com.
+      SITE_URL: ${{ vars.SITE_URL || format('https://{0}.github.io', github.repository_owner) }}
+      BASE_PATH: ${{ vars.BASE_PATH || format('/{0}/', github.event.repository.name) }}
+      CONTACT_EMAIL: ${{ vars.CONTACT_EMAIL }}
+      EFFECTIVE_DATE: ${{ vars.EFFECTIVE_DATE }}
+      VITE_ADS_ENABLED: ${{ vars.VITE_ADS_ENABLED }}
+      VITE_ADSENSE_CLIENT: ${{ vars.VITE_ADSENSE_CLIENT }}
+      VITE_ADSENSE_SLOT_GUIDE_FOOTER: ${{ vars.VITE_ADSENSE_SLOT_GUIDE_FOOTER }}
+      VITE_ADS_ELIGIBLE_PAGES: ${{ vars.VITE_ADS_ELIGIBLE_PAGES }}
+      VITE_ADS_DEBUG: ${{ vars.VITE_ADS_DEBUG }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Type-check
+        run: npm run typecheck
+
+      - name: Run unit tests
+        run: npm run test:unit
+
+      - name: Build static site
+        run: npm run build
+
+      - name: Verify build output
+        run: npm run verify:dist
+
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: ./dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

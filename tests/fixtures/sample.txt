@@ -1,0 +1,12 @@
+Sample text document
+
+FileFlow Tools turns plain text into a tidy, paginated PDF without uploading anything. FileFlow Tools turns plain text into a tidy, paginated PDF without uploading anything. FileFlow Tools turns plain text into a tidy, paginated PDF without uploading anything. FileFlow Tools turns plain text into a tidy, paginated PDF without uploading anything. FileFlow Tools turns plain text into a tidy, paginated PDF without uploading anything. FileFlow Tools turns plain text into a tidy, paginated PDF without uploading anything. FileFlow Tools turns plain text into a tidy, paginated PDF without uploading anything. FileFlow Tools turns plain text into a tidy, paginated PDF without uploading anything.
+
+Second paragraph: blank lines are preserved, long lines wrap automatically, and pages are added when needed. This file is intentionally longer than one page when rendered at 12 pt on A4 paper.
+
+Third paragraph with a list of items:
+- First item with some details.
+- Second item with more details.
+- Third item with a slightly longer explanation so the wrapping logic gets a little exercise.
+
+Final paragraph: thank you for testing FileFlow Tools.

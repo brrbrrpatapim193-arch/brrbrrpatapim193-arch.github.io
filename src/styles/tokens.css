@@ -1,0 +1,159 @@
+:root {
+  color-scheme: light;
+  --font-sans: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+
+  --bg: #f5f8fd;
+  --bg-soft: #edf2fa;
+  --surface: #ffffff;
+  --surface-2: #f9fbff;
+  --surface-3: #eef4ff;
+  --text: #0b1b3a;
+  --text-2: #304563;
+  --muted: #5b6d89;
+  --border: #dce5f0;
+  --border-strong: #c4d2e6;
+
+  --primary: #1f5fef;
+  --primary-hover: #1749c7;
+  --primary-active: #123ca6;
+  --primary-soft: #e8f0ff;
+  --primary-contrast: #ffffff;
+
+  --accent: #0d9488;
+  --accent-soft: #e2f6f3;
+  --success: #0a7a55;
+  --success-soft: #e6f6ee;
+  --btn-success-bg: #0a7a55;
+  --btn-success-hover: #086447;
+  --btn-success-text: #ffffff;
+  --warning: #945800;
+  --warning-soft: #fff6e5;
+  --warning-border: #f0cf8d;
+  --danger: #b42318;
+  --danger-soft: #fef1ef;
+  --danger-border: #f2bdb7;
+  --info: #1c4fbf;
+  --info-soft: #edf3ff;
+  --info-border: #c6d9fb;
+
+  --navy: #0b1f45;
+  --navy-2: #122d61;
+  --header-bg: rgba(255, 255, 255, 0.86);
+
+  --shadow-xs: 0 1px 2px rgba(11, 27, 58, 0.06);
+  --shadow-sm: 0 4px 14px rgba(11, 27, 58, 0.06);
+  --shadow-md: 0 16px 40px -14px rgba(11, 27, 58, 0.18), 0 2px 6px rgba(11, 27, 58, 0.04);
+  --shadow-lg: 0 28px 70px -24px rgba(11, 27, 58, 0.28);
+
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-xl: 28px;
+  --radius-pill: 999px;
+
+  --focus: #2563eb;
+  --ring: 0 0 0 4px rgba(37, 99, 235, 0.22);
+  --selection: rgba(59, 130, 246, 0.2);
+
+  --hero-grad-1: rgba(59, 130, 246, 0.2);
+  --hero-grad-2: rgba(14, 165, 233, 0.13);
+  --hero-grid: rgba(37, 99, 235, 0.07);
+
+  --container: 1160px;
+  --header-height: 72px;
+
+  --tool-blue: #1f5fef;
+  --tool-blue-soft: #e8f0ff;
+  --tool-violet: #6d3fe0;
+  --tool-violet-soft: #f0eaff;
+  --tool-cyan: #0b7fa6;
+  --tool-cyan-soft: #e2f5fb;
+  --tool-amber: #a85c08;
+  --tool-amber-soft: #fff1de;
+  --tool-green: #0a7d56;
+  --tool-green-soft: #e2f6ec;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #071124;
+  --bg-soft: #0b1830;
+  --surface: #0d1a33;
+  --surface-2: #101f3c;
+  --surface-3: #152a4f;
+  --text: #eef4ff;
+  --text-2: #c7d4eb;
+  --muted: #9badd0;
+  --border: #1e3256;
+  --border-strong: #2e4978;
+
+  --primary: #6b97ff;
+  --primary-hover: #8aadff;
+  --primary-active: #5a86f0;
+  --primary-soft: #14264b;
+  --primary-contrast: #06122a;
+
+  --accent: #2dd4bf;
+  --accent-soft: #0d2f34;
+  --success: #34d399;
+  --success-soft: #0c2e25;
+  --warning: #fbbf24;
+  --warning-soft: #2e2411;
+  --warning-border: #5c4519;
+  --danger: #fca5a5;
+  --danger-soft: #331616;
+  --danger-border: #6b2b2b;
+  --info: #93c5fd;
+  --info-soft: #132447;
+  --info-border: #28457c;
+
+  --navy: #08152d;
+  --navy-2: #10264f;
+  --header-bg: rgba(7, 17, 36, 0.86);
+
+  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.3);
+  --shadow-sm: 0 4px 16px rgba(0, 0, 0, 0.25);
+  --shadow-md: 0 18px 44px -14px rgba(0, 0, 0, 0.5), 0 2px 8px rgba(0, 0, 0, 0.2);
+  --shadow-lg: 0 28px 70px -20px rgba(0, 0, 0, 0.6);
+
+  --focus: #93c5fd;
+  --ring: 0 0 0 4px rgba(147, 197, 253, 0.25);
+  --selection: rgba(107, 151, 255, 0.3);
+
+  --hero-grad-1: rgba(59, 130, 246, 0.24);
+  --hero-grad-2: rgba(45, 212, 191, 0.1);
+  --hero-grid: rgba(147, 197, 253, 0.08);
+
+  --tool-blue: #82a7ff;
+  --tool-blue-soft: #14264b;
+  --tool-violet: #b39bff;
+  --tool-violet-soft: #231a4a;
+  --tool-cyan: #5dd3f2;
+  --tool-cyan-soft: #0c2b3d;
+  --tool-amber: #f7b65a;
+  --tool-amber-soft: #35240f;
+  --tool-green: #55d9a5;
+  --tool-green-soft: #0d2f25;
+}
+
+.accent-blue {
+  --accent-color: var(--tool-blue);
+  --accent-soft: var(--tool-blue-soft);
+}
+.accent-violet {
+  --accent-color: var(--tool-violet);
+  --accent-soft: var(--tool-violet-soft);
+}
+.accent-cyan {
+  --accent-color: var(--tool-cyan);
+  --accent-soft: var(--tool-cyan-soft);
+}
+.accent-amber {
+  --accent-color: var(--tool-amber);
+  --accent-soft: var(--tool-amber-soft);
+}
+.accent-green {
+  --accent-color: var(--tool-green);
+  --accent-soft: var(--tool-green-soft);
+}

@@ -1,0 +1,39 @@
+{
+  "name": "fileflow-tools",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Free browser-based file converters for video, audio, PDFs, and images.",
+  "type": "module",
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "scripts": {
+    "dev": "node scripts/generate-pages.mjs && node scripts/copy-vendor.mjs && vite",
+    "build": "node scripts/generate-pages.mjs && node scripts/copy-vendor.mjs && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit",
+    "verify": "npm run typecheck && npm run test:unit && npm run build && npm run verify:dist",
+    "fixtures": "node scripts/make-fixtures.mjs",
+    "test": "npm run test:unit && npm run test:e2e",
+    "test:unit": "vitest run",
+    "test:e2e": "npm run build && playwright test",
+    "test:e2e:only": "playwright test",
+    "verify:dist": "node scripts/verify-dist.mjs"
+  },
+  "dependencies": {
+    "@ffmpeg/core": "0.12.10",
+    "@ffmpeg/ffmpeg": "0.12.15",
+    "@ffmpeg/util": "0.12.2",
+    "pdf-lib": "1.17.1",
+    "pdfjs-dist": "6.5.438"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.66.1",
+    "@types/node": "24.19.5",
+    "image-size": "2.4.0",
+    "music-metadata": "13.6.1",
+    "typescript": "5.9.3",
+    "vite": "8.4.4",
+    "vitest": "5.1.2"
+  }
+}

@@ -1,0 +1,14 @@
+# ads.txt example for FileFlow Tools
+#
+# AdSense requires your ads.txt file at the ROOT of your domain, for example:
+#   https://your-domain.com/ads.txt
+#
+# Replace pub-0000000000000000 with your own publisher ID (the number after
+# "ca-pub-" in your AdSense account). Do not publish this placeholder line.
+#
+# For GitHub Pages project sites without a custom domain, the domain root is
+# https://<username>.github.io/ads.txt, not /<repository>/ads.txt. The build
+# script writes dist/ads.txt automatically when VITE_ADS_ENABLED=true and
+# VITE_ADSENSE_CLIENT contains a valid ca-pub ID.
+#
+# google.com, pub-0000000000000000, DIRECT, f08c47fec0942fa0

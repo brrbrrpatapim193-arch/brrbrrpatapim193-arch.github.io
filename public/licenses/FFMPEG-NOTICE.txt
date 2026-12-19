@@ -1,0 +1,44 @@
+FFmpeg.wasm / FFmpeg Core Notice
+================================
+
+Component: @ffmpeg/core
+Version: 0.12.10
+Files distributed with FileFlow Tools:
+  - vendor/ffmpeg/ffmpeg-core.js
+  - vendor/ffmpeg/ffmpeg-core.wasm
+
+License: GNU General Public License, version 2 or later (GPL-2.0-or-later).
+A copy of the GPL version 2 license text is included at:
+  licenses/GPL-2.0.txt
+
+Upstream project: ffmpeg.wasm
+  https://github.com/ffmpegwasm/ffmpeg.wasm
+
+Upstream package:
+  https://www.npmjs.com/package/@ffmpeg/core/v/0.12.10
+
+FFmpeg project:
+  https://ffmpeg.org/
+  https://github.com/FFmpeg/FFmpeg
+
+Modifications: None. The files above are copied unmodified from the published
+@ffmpeg/core 0.12.10 npm package (dist/esm/ffmpeg-core.js and
+dist/esm/ffmpeg-core.wasm). FileFlow Tools loads them lazily on the MP4 to MP3
+and WAV to MP3 pages to run FFmpeg and libmp3lame inside the browser.
+
+Corresponding source:
+  The complete corresponding source for @ffmpeg/core, including the build
+  scripts used to produce the WebAssembly binary, is available from the
+  ffmpeg.wasm repository above. If you deploy this site, keep this notice and
+  the GPL license with the distributed files and provide recipients a way to
+  obtain the corresponding source (for example, a link to the exact upstream
+  source tag or an accompanying source archive or written offer valid for at
+  least three years).
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
