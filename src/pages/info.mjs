@@ -175,7 +175,7 @@ function buildPrivacy(ctx) {
       </div>
 
       <h2>1. Overview</h2>
-      <p>FileFlow Tools ("FileFlow Tools", "we", "us", or "this site") is a static website that provides free file conversion utilities. This policy explains what happens to your files and what information is processed when you visit the site. We designed the site so that the most sensitive data — your documents, recordings, images, and extracted text — never reaches us.</p>
+      <p>FileFlow Tools ("FileFlow Tools", "we", "us", or "this site") is an independent project operated by brrbrrpatapim193-arch. It is a static website that provides free file conversion utilities. This policy explains what happens to your files and what information is processed when you visit the site. We designed the site so that the most sensitive data — your documents, recordings, images, and extracted text — never reaches us.</p>
 
       <h2>2. Your files and converted output</h2>
       <p>All conversions happen locally in your browser. When you choose a file, its contents are read into your browser's memory and processed by JavaScript, WebAssembly, or Canvas running on your device.</p>
@@ -262,12 +262,8 @@ function buildTerms(ctx) {
       lead: `The rules for using FileFlow Tools, what the converters do, and the limits of a free browser-based service. Effective: {{effectiveDate}}.`,
     })}
     <div class="info-panel prose">
-      <div class="callout callout--owner">
-        <p><strong>Site owner — complete before publishing.</strong> This template describes the site as shipped. Before publishing, insert the legal entity or site owner name, contact email, effective date, and the governing-law jurisdiction and venue in Section 12. If you enable ads or add services, review these terms for consistency. This document is a general template, not legal advice.</p>
-      </div>
-
       <h2>1. Acceptance of these terms</h2>
-      <p>By accessing or using FileFlow Tools, you agree to these Terms of Use and to the <a href="{{base}}privacy-policy/">Privacy Policy</a>. If you do not agree, please do not use the site. If you use the site on behalf of an organization, you confirm that you have authority to accept these terms for it.</p>
+      <p>FileFlow Tools is an independent project operated by brrbrrpatapim193-arch ("FileFlow Tools", "the site owner", "we", "us", or "our"). By accessing or using FileFlow Tools, you agree to these Terms of Use and to the <a href="{{base}}privacy-policy/">Privacy Policy</a>. If you do not agree, please do not use the site. If you use the site on behalf of an organization, you confirm that you have authority to accept these terms for it.</p>
 
       <h2>2. What FileFlow Tools provides</h2>
       <p>FileFlow Tools provides free, browser-based utilities for converting files, including MP4 to MP3, PDF to text, WAV to MP3, TXT to PDF, and image to WebP. The site is static: conversions run on your device, not on our servers. No account, subscription, or installation is required. Features, tools, and guides may be added, changed, or removed at any time without notice.</p>
@@ -317,7 +313,7 @@ function buildTerms(ctx) {
       <p>We may modify, suspend, or discontinue any part of the site at any time. We may also update these terms; the effective date at the top will change when we do. Your continued use after changes take effect means you accept the revised terms. If you do not agree, stop using the site.</p>
 
       <h2>12. Governing law and disputes</h2>
-      <p>These terms are governed by the laws of <strong>[jurisdiction — site owner to complete]</strong>, without regard to conflict-of-law principles. Any dispute arising from these terms or the site will be brought exclusively in the courts located in <strong>[venue — site owner to complete]</strong>, unless mandatory consumer-protection law in your country of residence gives you the right to bring proceedings elsewhere. Before starting formal proceedings, please contact us so we can try to resolve the issue informally.</p>
+      <p>These terms are governed by the laws of <strong>the Republic of the Philippines</strong>, without regard to conflict-of-law principles. Any dispute arising from these terms or the site will be brought exclusively in the courts located in <strong>Metro Manila, Philippines</strong>, unless mandatory consumer-protection law in your country of residence gives you the right to bring proceedings elsewhere. Before starting formal proceedings, please contact us so we can try to resolve the issue informally.</p>
 
       <h2>13. Severability and entire agreement</h2>
       <p>If any part of these terms is found unenforceable, the remaining provisions remain in full effect. These terms and the Privacy Policy are the entire agreement between you and the site owner regarding use of FileFlow Tools.</p>

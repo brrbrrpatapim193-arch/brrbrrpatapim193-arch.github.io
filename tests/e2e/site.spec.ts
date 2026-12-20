@@ -221,7 +221,11 @@ test.describe('Guides and informational pages', () => {
     expect(terms).toContain('Acceptable use');
     expect(terms).toContain('Disclaimer of warranties');
     expect(terms).toContain('Limitation of liability');
-    expect(terms).toContain('[jurisdiction — site owner to complete]');
+    expect(terms).toContain('the Republic of the Philippines');
+    expect(terms).toContain('Metro Manila, Philippines');
+    expect(terms).toContain('brrbrrpatapim193-arch');
+    expect(terms).not.toContain('site owner to complete');
+    expect(terms).not.toContain('complete before publishing');
 
     await page.goto('licenses/');
     await expect(page.getByRole('heading', { level: 1 })).toHaveText('Third-Party Licenses and Credits');
