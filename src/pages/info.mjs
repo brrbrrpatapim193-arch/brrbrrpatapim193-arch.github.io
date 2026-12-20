@@ -38,7 +38,7 @@ function buildAbout(ctx) {
 
       <h2>What we optimize for</h2>
       <ul>
-        <li><strong>Privacy:</strong> local processing by default, system fonts, self-hosted libraries, and no analytics or advertising scripts unless the site owner explicitly enables ads on guide articles.</li>
+        <li><strong>Privacy:</strong> local processing by default, system fonts, self-hosted libraries, and no analytics. Google AdSense loads only on the homepage and guide articles — never on converter pages.</li>
         <li><strong>Clarity:</strong> descriptive labels, accessible controls, real error messages, and documentation of what each tool can and cannot do.</li>
         <li><strong>Fast first load:</strong> heavy engines such as FFmpeg.wasm and PDF.js are loaded only on the pages that need them.</li>
         <li><strong>Responsive design:</strong> layouts that work on phones, tablets, and desktops, with a light and dark theme.</li>
@@ -170,14 +170,8 @@ function buildPrivacy(ctx) {
       lead: `How FileFlow Tools handles your files and what limited data is involved in hosting, optional analytics, and advertising. Last updated: {{effectiveDate}}.`,
     })}
     <div class="info-panel prose">
-      <div class="callout callout--owner">
-        <p><strong>Site owner — complete before publishing.</strong> This policy describes the site as shipped: local processing, GitHub Pages static hosting, no analytics, and advertising disabled by default. Before publishing, fill in or confirm:</p>
-        <ul>
-          <li>Your legal name or company name, contact email, and postal address if required in your jurisdiction.</li>
-          <li>The production domain, effective date, and hosting provider if you deploy somewhere other than GitHub Pages.</li>
-          <li>If you enable Google AdSense: your publisher ID, the pages that show ads, the consent management platform you configure, and any additional ad partners. Update Section 5 before turning ads on.</li>
-          <li>If you add analytics, embeds, or other third-party scripts: add a section describing the provider, data collected, cookies or identifiers, retention, and consent. Do not add them without updating this policy.</li>
-        </ul>
+      <div class="callout">
+        <p><strong>Advertising status:</strong> FileFlow Tools uses Google AdSense (publisher ID <code>ca-pub-2574383969944856</code>) to support hosting. The AdSense loader runs on the homepage and on guide articles only, and ad units appear only on guide articles. See Section 5 for details.</p>
       </div>
 
       <h2>1. Overview</h2>
@@ -193,23 +187,24 @@ function buildPrivacy(ctx) {
       </ul>
 
       <h2>3. Information we collect</h2>
-      <p>We do not operate a backend, database, or analytics service. We do not ask for your name, email address, or other personal details to use any converter. We do not set tracking cookies or advertising identifiers.</p>
+      <p>We do not operate a backend, database, or analytics service. We do not ask for your name, email address, or other personal details to use any converter. FileFlow Tools does not set tracking cookies or advertising identifiers itself; on pages where Google AdSense runs, Google may set advertising cookies as described in Section 5.</p>
       <p>The only information stored on your device by FileFlow Tools is a theme preference: the key <code>ff-theme</code> in your browser's local storage, containing either "light" or "dark". It is used to remember your appearance choice and is never transmitted to us. You can remove it by clearing site data in your browser.</p>
 
       <h2>4. Hosting and server logs</h2>
       <p>This site is designed to be hosted as a static website on GitHub Pages (or a comparable static host). Like most hosting providers, GitHub may automatically process technical information when serving pages, such as IP address, browser user agent, requested URL, referring page, and timestamps, for security, reliability, and abuse prevention. That processing is governed by the hosting provider's own privacy policy, not by FileFlow Tools. We do not receive or combine those logs to identify individual visitors.</p>
       <p>If the site owner deploys on a different host or adds a custom domain with extra services (for example, a CDN with analytics), this section must be updated to name that provider.</p>
 
-      <h2>5. Advertising (disabled by default)</h2>
-      <p>Advertising is <strong>disabled by default</strong>. While disabled, no advertising script is loaded and no ad cookies are set by this site.</p>
-      <p>If the site owner later enables Google AdSense after approval, ads may appear only on eligible guide articles that contain original informational content. Ads are never placed next to file selection, conversion, or download controls. When ads are enabled:</p>
+      <h2>5. Advertising (Google AdSense)</h2>
+      <p>FileFlow Tools displays advertising through Google AdSense to support hosting and development. The site's AdSense publisher ID is <code>ca-pub-2574383969944856</code>.</p>
+      <p>The AdSense loader script runs on the homepage and on guide articles only. Ad units appear only on guide articles that contain original informational content. Ads are never placed on converter pages or next to file selection, conversion, or download controls, and the AdSense script is not loaded on converter pages.</p>
+      <p>When ads are displayed, Google and its advertising partners may use cookies, local storage, device identifiers, and IP addresses to deliver, measure, and — where you consent — personalize ads:</p>
       <ul>
-        <li>Google and its advertising partners may use cookies, local storage, device identifiers, and IP addresses to deliver, measure, and — where you consent — personalize ads.</li>
         <li>Google's use of advertising data is described in Google's Privacy &amp; Terms at <a href="https://policies.google.com/technologies/partner-sites" rel="noopener noreferrer" target="_blank">policies.google.com/technologies/partner-sites</a> and <a href="https://policies.google.com/privacy" rel="noopener noreferrer" target="_blank">policies.google.com/privacy</a>.</li>
-        <li>For visitors in the European Economic Area, the United Kingdom, and Switzerland, the site owner must use a Google-certified consent management platform (CMP) to request consent for cookies and personalized advertising, and must respect the choices recorded there.</li>
+        <li>For visitors in the European Economic Area, the United Kingdom, and Switzerland, we use a Google-certified consent management platform (CMP) to request consent for cookies and personalized advertising, and we respect the choices recorded there.</li>
         <li>You can manage personalized advertising through Google's Ads Settings at <a href="https://adssettings.google.com/" rel="noopener noreferrer" target="_blank">adssettings.google.com</a> or opt out of participating vendors through <a href="https://www.aboutads.info/choices/" rel="noopener noreferrer" target="_blank">aboutads.info/choices</a>.</li>
+        <li>You can block or delete cookies and site data in your browser settings at any time; ads may then be less relevant.</li>
       </ul>
-      <p>Before enabling ads, the site owner must update this section with the actual publisher ID, ad pages, and consent platform used. FileFlow Tools makes no promise that an AdSense application will be approved or that advertising will generate revenue.</p>
+      <p>The <code>ads.txt</code> file at the root of this site lists Google as an authorized seller of advertising on FileFlow Tools. FileFlow Tools makes no promise that advertising will generate revenue.</p>
 
       <h2>6. Analytics (none by default)</h2>
       <p>FileFlow Tools does not include analytics, session recording, heatmaps, or tracking pixels by default. If the site owner later adds privacy-friendly or conventional analytics, this policy must be updated before those tools go live to describe the provider, the data collected, retention periods, and how visitors can opt out or consent where required.</p>
@@ -221,13 +216,13 @@ function buildPrivacy(ctx) {
       <p>FileFlow Tools is a general-audience utility and is not directed to children. We do not knowingly collect personal information from anyone, including children. Because we do not operate accounts or a backend, we hold no personal profiles to delete. If you believe a child has sent personal information by email, contact us and we will delete the message.</p>
 
       <h2>9. Your rights and choices</h2>
-      <p>Depending on where you live, you may have rights under laws such as the GDPR or CCPA/CPRA, including rights to access, correct, delete, or restrict processing of personal data, and to object to certain uses. We do not sell personal information and do not maintain personal data profiles. You can clear the local theme preference through your browser settings, and you can manage advertising choices through the consent banner (when ads are enabled) or the links in Section 5. To make a privacy request, contact us using the details below; we may need to ask for information to verify a request, though in most cases we will hold no personal data about you.</p>
+      <p>Depending on where you live, you may have rights under laws such as the GDPR or CCPA/CPRA, including rights to access, correct, delete, or restrict processing of personal data, and to object to certain uses. We do not sell personal information and do not maintain personal data profiles. You can clear the local theme preference through your browser settings, and you can manage advertising choices through the consent message (where shown) or the links in Section 5. To make a privacy request, contact us using the details below; we may need to ask for information to verify a request, though in most cases we will hold no personal data about you.</p>
 
       <h2>10. International visitors</h2>
-      <p>The site is static and can be accessed worldwide. Hosting providers and, if enabled, advertising partners may process technical data in countries other than your own, including the United States, under their own safeguards. If you access the site from outside the country where it is hosted, those transfers are performed by the relevant hosting or advertising provider.</p>
+      <p>The site is static and can be accessed worldwide. Hosting providers and advertising partners (Google) may process technical data in countries other than your own, including the United States, under their own safeguards. If you access the site from outside the country where it is hosted, those transfers are performed by the relevant hosting or advertising provider.</p>
 
       <h2>11. Changes to this policy</h2>
-      <p>We may update this policy when the site changes — for example, if advertising or analytics are enabled, a custom domain is connected, or a different host is used. The "Last updated" date at the top will change when we do. Continued use of the site after an update means the revised policy applies.</p>
+      <p>We may update this policy when the site changes — for example, if advertising partners or analytics change, a custom domain is connected, or a different host is used. The "Last updated" date at the top will change when we do. Continued use of the site after an update means the revised policy applies.</p>
 
       <h2>12. Contact</h2>
       <p>For privacy questions or requests, email <a href="{{contactEmailHref}}">{{contactEmail}}</a> or use the <a href="{{base}}contact/">contact page</a>. Please include enough detail for us to understand your request, but do not send passwords or sensitive documents.</p>
@@ -242,7 +237,7 @@ function buildPrivacy(ctx) {
     entry: 'info',
     title: 'Privacy Policy – FileFlow Tools',
     description:
-      'How FileFlow Tools handles your files, what is processed locally, and what hosting, analytics, and advertising practices apply when ads are enabled.',
+      'How FileFlow Tools handles your files, what is processed locally, and what hosting, analytics, and advertising practices apply, including Google AdSense on guide articles.',
     body,
     jsonLd: [
       breadcrumbJsonLd(
@@ -307,7 +302,7 @@ function buildTerms(ctx) {
       <p>The FileFlow Tools name, site design, interface, and original guide content are owned by the site owner and are protected by applicable law. You may link to any page and quote short excerpts of guides with clear attribution and a link back to the source. You may not republish large portions of the site's content, copy the design as your own product, or use the FileFlow Tools branding without permission. Open-source components remain under their respective licenses, listed on the <a href="{{base}}licenses/">licenses page</a>.</p>
 
       <h2>7. Third-party services and links</h2>
-      <p>The site is hosted on a third-party static hosting provider and, if enabled, may display advertising from Google AdSense on guide articles. Your use of those third-party services may be subject to their own terms and privacy policies. External links are provided for convenience; we do not control and are not responsible for third-party websites or content.</p>
+      <p>The site is hosted on a third-party static hosting provider and displays advertising from Google AdSense on guide articles. Your use of those third-party services may be subject to their own terms and privacy policies. External links are provided for convenience; we do not control and are not responsible for third-party websites or content.</p>
 
       <h2>8. Disclaimer of warranties</h2>
       <p>FileFlow Tools is provided "as is" and "as available", without warranties of any kind, whether express, implied, or statutory, including implied warranties of merchantability, fitness for a particular purpose, accuracy, and non-infringement. We do not warrant that the site will be uninterrupted, secure, or error-free, that defects will be corrected, or that any conversion will be accurate, complete, or suitable for your needs. Some jurisdictions do not allow certain warranty exclusions, so parts of this section may not apply to you.</p>
@@ -406,7 +401,7 @@ function buildLicenses(ctx) {
       </ul>
 
       <h2>No external fonts, icons, or CDNs</h2>
-      <p>FileFlow Tools uses system fonts and original inline SVG icons. Conversion libraries and their workers are served from this same site, not from third-party CDNs. If the site owner enables Google AdSense on guide articles, the AdSense script loads from Google only on those eligible pages.</p>
+      <p>FileFlow Tools uses system fonts and original inline SVG icons. Conversion libraries and their workers are served from this same site, not from third-party CDNs. Google AdSense is used on this site: the AdSense script loads from Google on the homepage and on eligible guide articles only, never on converter pages.</p>
     </div>
   </div>
 </section>`;

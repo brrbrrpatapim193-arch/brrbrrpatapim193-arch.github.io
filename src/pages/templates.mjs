@@ -1,7 +1,7 @@
 import { icon, logoMark } from '../site/icons.mjs';
 import { NAV_GROUPS, TOOLS, getRelatedTools, getTool } from '../data/tools.mjs';
 import { GUIDES } from '../data/guides.mjs';
-import { isAdEligible, isValidPublisherId, normalizeSlotId } from '../config/ads-core.mjs';
+import { isAdEligible, isValidPublisherId } from '../config/ads-core.mjs';
 
 export function escapeHtml(value = '') {
   return String(value)
@@ -71,10 +71,10 @@ export function faqJsonLd(faqs) {
 
 function adsenseHead(page, ctx) {
   const ads = ctx.adsConfig;
-  if (!isAdEligible(ads, page.pageId)) return '';
-  if (!isValidPublisherId(ads.client)) return '';
-  const hasSlot = Object.values(ads.slots).some((slot) => Boolean(normalizeSlotId(slot)));
-  if (!hasSlot) return '';
+  if (!ads.enabled || !isValidPublisherId(ads.client)) return '';
+  // The AdSense loader runs on the homepage (for site verification) and on
+  // eligible pages that may request ad units. It never runs on other pages.
+  if (page.pageId !== 'home' && !isAdEligible(ads, page.pageId)) return '';
   const client = ads.client.trim();
   return `
   <meta name="google-adsense-account" content="${escapeHtml(client)}">

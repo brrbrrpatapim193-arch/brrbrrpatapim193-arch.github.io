@@ -154,14 +154,22 @@ for (const file of htmlFiles) {
     if (!exists) fail(`Broken internal link "${url}" in ${relative}`);
   }
 
-  // Advertising must only be wired on eligible guide articles.
+  // When ads are enabled, the AdSense loader belongs on the homepage (for
+  // site verification) and on eligible guide articles. It must never appear
+  // on other pages, and ad slot containers stay limited to guide articles.
   const isGuideArticle = relative.startsWith('guides/') && relative !== 'guides/index.html';
-  if (html.includes(ADSENSE_SCRIPT)) {
-    if (!adsEnabled) fail(`AdSense script present in ${relative} while ads are disabled`);
-    if (!isGuideArticle) fail(`AdSense script must not appear on non-guide page ${relative}`);
-  }
-  if (html.includes('google-adsense-account') && !adsEnabled) {
-    fail(`AdSense account meta present in ${relative} while ads are disabled`);
+  const isHome = relative === 'index.html';
+  const expectsAdSenseLoader = adsEnabled && (isGuideArticle || isHome);
+  if (expectsAdSenseLoader) {
+    if (!html.includes(ADSENSE_SCRIPT)) fail(`${relative} is missing the AdSense script`);
+    if (!html.includes('google-adsense-account')) fail(`${relative} is missing the AdSense account meta tag`);
+  } else {
+    if (html.includes(ADSENSE_SCRIPT)) {
+      fail(`AdSense script present in ${relative} while ads are disabled or the page is not eligible`);
+    }
+    if (html.includes('google-adsense-account')) {
+      fail(`AdSense account meta present in ${relative} while ads are disabled or the page is not eligible`);
+    }
   }
   if (isGuideArticle) {
     if (!html.includes(AD_GUIDE_MARKER)) fail(`Guide article ${relative} is missing its ad slot container`);
@@ -205,7 +213,6 @@ if (adsEnabled) {
     const expected = `google.com, ${publisherToken}, DIRECT, f08c47fec0942fa0`;
     if (adsTxt !== expected) fail(`ads.txt content is unexpected: ${adsTxt}`);
   }
-  if (!hasSlot) fail('Ads are enabled but no valid VITE_ADSENSE_SLOT_GUIDE_FOOTER was configured.');
 } else if (fs.existsSync(adsTxtPath)) {
   fail('dist/ads.txt exists while ads are disabled. Rebuild without VITE_ADS_ENABLED or remove the file.');
 }
@@ -218,5 +225,5 @@ if (errors.length > 0) {
 
 const distSize = walk(dist, () => true).reduce((sum, file) => sum + fs.statSync(file).size, 0);
 console.log(
-  `[verify-dist] OK: ${htmlFiles.length} HTML files (${indexable.length} indexable), ${indexable.length} sitemap URLs, base "${basePath}", site "${siteUrl}", ads ${adsEnabled ? 'enabled on guides' : 'disabled'}, dist ${(distSize / 1024 / 1024).toFixed(1)} MB.`,
+  `[verify-dist] OK: ${htmlFiles.length} HTML files (${indexable.length} indexable), ${indexable.length} sitemap URLs, base "${basePath}", site "${siteUrl}", ads ${adsEnabled ? `enabled (loader on homepage + guides, live guide slot ${hasSlot ? 'configured' : 'not configured yet'})` : 'disabled'}, dist ${(distSize / 1024 / 1024).toFixed(1)} MB.`,
 );

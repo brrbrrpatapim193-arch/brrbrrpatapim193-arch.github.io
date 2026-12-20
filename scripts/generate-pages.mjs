@@ -62,7 +62,9 @@ if (adsConfig.enabled && !isValidPublisherId(adsConfig.client)) {
 } else if (adsConfig.enabled) {
   const hasSlot = Object.values(adsConfig.slots).some((slot) => Boolean(normalizeSlotId(slot)));
   if (!hasSlot) {
-    console.warn('[fileflow] Ads are enabled but no valid VITE_ADSENSE_SLOT_GUIDE_FOOTER was configured. No ads will be served.');
+    console.log(
+      '[fileflow] AdSense loader enabled on the homepage and guide articles; no slot ID configured yet, so no ad units will render.',
+    );
   }
 }
 
@@ -177,7 +179,7 @@ console.log(
   `[fileflow] Generated ${pages.length} pages with BASE_PATH="${basePath}" and SITE_URL="${siteUrl}".`,
 );
 console.log(
-  `[fileflow] sitemap.xml: ${sitemapPages.length} URLs · ads: ${adsConfig.enabled && publisherId ? 'enabled (guide articles only)' : 'disabled'}.`,
+  `[fileflow] sitemap.xml: ${sitemapPages.length} URLs · ads: ${adsConfig.enabled && publisherId ? 'enabled (AdSense loader on homepage + guide articles)' : 'disabled'}.`,
 );
 if (basePath !== '/' && adsConfig.enabled && publisherId) {
   console.warn(

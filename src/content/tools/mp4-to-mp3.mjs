@@ -116,7 +116,7 @@ export default {
     {
       question: 'Is this MP4 to MP3 converter free?',
       answer:
-        'Yes. FileFlow Tools is free to use with no account, watermark, or software installation. Guide articles may show ads in the future to support hosting, but converter controls stay separate from advertising.',
+        'Yes. FileFlow Tools is free to use with no account, watermark, or software installation. Guide articles show ads from Google AdSense to support hosting, but converter controls stay separate from advertising.',
     },
     {
       question: 'Are my video and audio uploaded anywhere?',

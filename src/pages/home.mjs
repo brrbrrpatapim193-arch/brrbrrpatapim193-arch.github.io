@@ -6,7 +6,7 @@ export const HOME_FAQS = [
   {
     question: 'Is FileFlow Tools really free?',
     answer:
-      'Yes. All five converters are free to use with no account, watermark, or trial limit. Guide articles may show ads in the future to support hosting; converter pages and their controls stay ad-free.',
+      'Yes. All five converters are free to use with no account, watermark, or trial limit. Guide articles show ads from Google AdSense to support hosting; converter pages and their controls stay ad-free.',
   },
   {
     question: 'Are my files uploaded to a server?',

@@ -12,8 +12,8 @@ The integration has been built and tested with placeholder test values only. Rep
 | `src/config/ads.ts` | Reads the `VITE_ADS_*` build variables and exposes the runtime config. |
 | `src/components/ads.ts` | Reusable ad component. It finds `[data-ad-slot]` containers, checks page eligibility and IDs, then either renders a live `<ins class="adsbygoogle">`, a clearly marked development placeholder, or removes the container entirely. |
 | `src/pages/guides.mjs` | Only guide article pages include an ad container: `<div class="ad-region"><div data-ad-slot="guide-footer" hidden></div></div>`, placed after the article body and before the tool call-to-action and related guides. |
-| `scripts/generate-pages.mjs` | Adds the AdSense account meta tag and official script only to eligible pages when ads are enabled with valid IDs, and writes `public/ads.txt` when a valid publisher ID is configured. |
-| `scripts/verify-dist.mjs` | Fails the build if ad scripts or slots appear on non-eligible pages or while ads are disabled. |
+| `scripts/generate-pages.mjs` | Adds the AdSense account meta tag and official script to the homepage and eligible pages when ads are enabled with a valid publisher ID, and writes `public/ads.txt` when a valid publisher ID is configured. |
+| `scripts/verify-dist.mjs` | Fails the build if AdSense code appears while ads are disabled or outside the homepage and eligible pages, or if ad slot containers appear on non-eligible pages. |
 
 ### Default placement and page eligibility
 
@@ -57,7 +57,7 @@ and renders:
 
 followed by `(adsbygoogle = window.adsbygoogle || []).push({})`.
 
-The static generator also adds the same official script and a `<meta name="google-adsense-account">` tag to the `<head>` of eligible guide pages when ads are enabled with a valid publisher ID and slot ID. Do **not** paste a second copy of the AdSense script into the templates; that would load it twice.
+The static generator adds the same official script and a `<meta name="google-adsense-account">` tag to the `<head>` of the homepage (so AdSense can verify site ownership) and of eligible guide pages whenever ads are enabled with a valid publisher ID. A slot ID is only needed to render live ad units; without one, the script still loads for verification and guide ad containers are removed from the page. Do **not** paste a second copy of the AdSense script into the templates; that would load it twice.
 
 If you prefer to place the script manually in the `<head>` of every page instead, add it to `renderHead()` in `src/pages/templates.mjs` and remove the generator injection and `ensureAdSenseScript()` call in `src/components/ads.ts` so only one copy exists. Keep the script off converter pages if you want to preserve the current "guides only" policy.
 
@@ -149,8 +149,8 @@ In the enabled test build, guide articles contain the AdSense account meta tag, 
 ## Before you enable ads — checklist
 
 - [ ] AdSense application approved and publisher ID available.
-- [ ] Guide footer slot ID created in AdSense.
-- [ ] `VITE_ADS_ENABLED=true`, `VITE_ADSENSE_CLIENT`, and `VITE_ADSENSE_SLOT_GUIDE_FOOTER` set as repository variables.
+- [ ] `VITE_ADS_ENABLED=true` and `VITE_ADSENSE_CLIENT` set as repository variables (the loader on the homepage and guide articles plus root `ads.txt` is enough for site verification).
+- [ ] Guide footer slot ID created in AdSense and `VITE_ADSENSE_SLOT_GUIDE_FOOTER` set to show live ad units.
 - [ ] Custom domain connected (or `ads.txt` hosted at the domain root separately).
 - [ ] `SITE_URL` and `BASE_PATH` updated for the production domain.
 - [ ] Google-certified CMP / consent message configured for EEA, UK, and Swiss visitors.
