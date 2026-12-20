@@ -438,6 +438,26 @@ function buildNotFound(ctx) {
     .map((guide) => `<a href="${ctx.href(`guides/${guide.slug}/`)}">${guide.navTitle || guide.title}</a>`)
     .join('');
 
+  // The site used to be published as a project site at /fileflow-tools/ before
+  // moving to the root of the user site. When built for the root, send visitors
+  // who follow an old /fileflow-tools/... link to the matching new address.
+  const legacyPrefix = '/fileflow-tools';
+  const legacyRedirect =
+    ctx.basePath === '/'
+      ? `
+  <script>
+    (function () {
+      var legacy = ${JSON.stringify(legacyPrefix)};
+      var path = location.pathname;
+      if (path === legacy || path.indexOf(legacy + '/') === 0) {
+        var rest = path.slice(legacy.length);
+        if (rest === '' || rest === '/' || rest === '/index.html') rest = '/';
+        location.replace(rest + location.search + location.hash);
+      }
+    })();
+  </script>`
+      : '';
+
   const body = `
 <section class="page-shell">
   <div class="container not-found">
@@ -465,6 +485,7 @@ function buildNotFound(ctx) {
     title: 'Page Not Found (404) – FileFlow Tools',
     description:
       'The page you were looking for could not be found. Browse free browser-based file converters and guides from the FileFlow Tools homepage.',
+    extraHead: legacyRedirect,
     body,
     jsonLd: [],
   };
