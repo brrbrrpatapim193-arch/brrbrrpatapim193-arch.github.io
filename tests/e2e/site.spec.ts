@@ -207,10 +207,11 @@ test.describe('Guides and informational pages', () => {
     const privacy = await page.locator('.info-panel').innerText();
     expect(privacy).toContain('All conversions happen locally in your browser');
     expect(privacy).toContain('GitHub Pages');
-    expect(privacy).toContain('Advertising is disabled by default');
+    expect(privacy).toContain('Advertising (Google AdSense)');
+    expect(privacy).toContain('ca-pub-2574383969944856');
+    expect(privacy).toContain('The AdSense loader script runs on the homepage and on guide articles only');
     expect(privacy).toContain('Google-certified consent management platform');
     expect(privacy).toContain('Analytics (none by default)');
-    expect(privacy).toContain('Site owner — complete before publishing');
     expect(privacy).toContain('Last updated');
     expect(privacy).not.toContain('{{');
 
