@@ -12,15 +12,15 @@ The integration has been built and tested with placeholder test values only. Rep
 | `src/config/ads.ts` | Reads the `VITE_ADS_*` build variables and exposes the runtime config. |
 | `src/components/ads.ts` | Reusable ad component. It finds `[data-ad-slot]` containers, checks page eligibility and IDs, then either renders a live `<ins class="adsbygoogle">`, a clearly marked development placeholder, or removes the container entirely. |
 | `src/pages/guides.mjs` | Only guide article pages include an ad container: `<div class="ad-region"><div data-ad-slot="guide-footer" hidden></div></div>`, placed after the article body and before the tool call-to-action and related guides. |
-| `scripts/generate-pages.mjs` | Adds the AdSense account meta tag and official script to the homepage and eligible pages when ads are enabled with a valid publisher ID, and writes `public/ads.txt` when a valid publisher ID is configured. |
-| `scripts/verify-dist.mjs` | Fails the build if AdSense code appears while ads are disabled or outside the homepage and eligible pages, or if ad slot containers appear on non-eligible pages. |
+| `scripts/generate-pages.mjs` | Adds the AdSense account meta tag and official script to the head of content pages (homepage, converter pages, guides index, guide articles) when ads are enabled with a valid publisher ID, and writes `public/ads.txt` when a valid publisher ID is configured. |
+| `scripts/verify-dist.mjs` | Fails the build if the AdSense loader is missing from content pages while ads are enabled, appears while ads are disabled or on utility pages (About, Contact, legal, licenses, 404), or if ad slot containers appear on non-eligible pages. |
 
 ### Default placement and page eligibility
 
-- Ads are **only** eligible on `guide` pages — the six long-form guide articles — because they contain original informational content.
-- No ad slot exists on the homepage, converter pages, guides index, About, Contact, Privacy Policy, Terms, Licenses, or 404.
-- Advertising is never placed next to file selection, conversion, progress, or download controls.
-- To allow another page type, add its `pageId` (set in the page definition) to `VITE_ADS_ELIGIBLE_PAGES` and add a `[data-ad-slot]` container to that template. Review the layout so ads stay separate from interactive controls.
+- **AdSense loader (script + account meta tag):** runs on content pages only — the homepage, the five converter pages, the guides index, and the six guide articles. It is never emitted on About, Contact, Privacy Policy, Terms, Licenses, or 404. This is what AdSense checks for site verification and what Google Auto ads use to place ads on content pages.
+- **Ad unit containers (manual placements):** eligible on `guide` pages only by default — the six long-form guide articles — because they contain original informational content. No ad unit container exists on the homepage, converter pages, guides index, About, Contact, Privacy Policy, Terms, Licenses, or 404.
+- Manual ad units are never placed next to file selection, conversion, progress, or download controls.
+- To allow another page type for manual ad units, add its `pageId` (set in the page definition) to `VITE_ADS_ELIGIBLE_PAGES` and add a `[data-ad-slot]` container to that template. Review the layout so ads stay separate from interactive controls.
 
 ## Configuration variables
 
@@ -57,9 +57,9 @@ and renders:
 
 followed by `(adsbygoogle = window.adsbygoogle || []).push({})`.
 
-The static generator adds the same official script and a `<meta name="google-adsense-account">` tag to the `<head>` of the homepage (so AdSense can verify site ownership) and of eligible guide pages whenever ads are enabled with a valid publisher ID. A slot ID is only needed to render live ad units; without one, the script still loads for verification and guide ad containers are removed from the page. Do **not** paste a second copy of the AdSense script into the templates; that would load it twice.
+The static generator adds the same official script and a `<meta name="google-adsense-account">` tag to the `<head>` of content pages — the homepage, the five converter pages, the guides index, and the guide articles — whenever ads are enabled with a valid publisher ID. It is not emitted on About, Contact, Privacy Policy, Terms, Licenses, or 404 pages. A slot ID is only needed to render live manual ad units; without one, the script still loads for verification and Auto ads, and guide ad containers are removed from the page. Do **not** paste a second copy of the AdSense script into the templates; that would load it twice.
 
-If you prefer to place the script manually in the `<head>` of every page instead, add it to `renderHead()` in `src/pages/templates.mjs` and remove the generator injection and `ensureAdSenseScript()` call in `src/components/ads.ts` so only one copy exists. Keep the script off converter pages if you want to preserve the current "guides only" policy.
+The loader is emitted once per content page by `adsenseHead()` in `src/pages/templates.mjs`; `ensureAdSenseScript()` in `src/components/ads.ts` detects the existing tag and does not add a duplicate. Keep the script off utility pages (About, Contact, legal, licenses, 404) so ads never load there.
 
 ## ads.txt
 
@@ -106,7 +106,7 @@ AdSense approval is decided by Google, not by this code. Before applying:
 - Review the original content: six full guides, detailed converter explanations, worked examples, FAQs, About, Contact, Privacy Policy, Terms, and Licenses.
 - Keep the site navigation and all five converters working. Do not add fake download buttons, misleading controls, or artificial delays.
 - Make sure the Privacy Policy matches what is actually enabled. It already describes local processing, hosting logs, disabled-by-default ads, and no analytics, but you must fill in the owner details and update it if you enable ads or add services.
-- Do not place ads on converter pages or next to file controls. The default configuration only enables the guide footer slot.
+- Manual ad unit containers stay limited to the guide footer slot by default; never place manual ad units next to file selection, conversion, progress, or download controls. The AdSense loader itself runs on content pages (homepage, converter pages, guides index, guide articles) for site verification and Auto ads, and never on About, Contact, legal, licenses, or 404 pages.
 - Submit your site in AdSense, add the verification snippet if AdSense asks for one (the publisher ID variable covers the official script), and wait for review. No revenue or approval is guaranteed.
 
 ## Consent messages and certified CMPs

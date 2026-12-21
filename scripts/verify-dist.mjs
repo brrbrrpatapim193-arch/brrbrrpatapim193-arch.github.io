@@ -154,12 +154,22 @@ for (const file of htmlFiles) {
     if (!exists) fail(`Broken internal link "${url}" in ${relative}`);
   }
 
-  // When ads are enabled, the AdSense loader belongs on the homepage (for
-  // site verification) and on eligible guide articles. It must never appear
-  // on other pages, and ad slot containers stay limited to guide articles.
+  // When ads are enabled, the AdSense loader belongs on content pages: the
+  // homepage, converter pages, guides index and guide articles. Utility pages
+  // (About, Contact, legal, licenses, 404) never load it, and ad slot
+  // containers stay limited to guide articles.
   const isGuideArticle = relative.startsWith('guides/') && relative !== 'guides/index.html';
   const isHome = relative === 'index.html';
-  const expectsAdSenseLoader = adsEnabled && (isGuideArticle || isHome);
+  const isGuideIndex = relative === 'guides/index.html';
+  const converterPages = new Set([
+    'mp4-to-mp3/index.html',
+    'wav-to-mp3/index.html',
+    'pdf-to-text/index.html',
+    'txt-to-pdf/index.html',
+    'image-to-webp/index.html',
+  ]);
+  const isContentPage = isHome || isGuideIndex || isGuideArticle || converterPages.has(relative);
+  const expectsAdSenseLoader = adsEnabled && isContentPage;
   if (expectsAdSenseLoader) {
     if (!html.includes(ADSENSE_SCRIPT)) fail(`${relative} is missing the AdSense script`);
     if (!html.includes('google-adsense-account')) fail(`${relative} is missing the AdSense account meta tag`);
@@ -225,5 +235,5 @@ if (errors.length > 0) {
 
 const distSize = walk(dist, () => true).reduce((sum, file) => sum + fs.statSync(file).size, 0);
 console.log(
-  `[verify-dist] OK: ${htmlFiles.length} HTML files (${indexable.length} indexable), ${indexable.length} sitemap URLs, base "${basePath}", site "${siteUrl}", ads ${adsEnabled ? `enabled (loader on homepage + guides, live guide slot ${hasSlot ? 'configured' : 'not configured yet'})` : 'disabled'}, dist ${(distSize / 1024 / 1024).toFixed(1)} MB.`,
+  `[verify-dist] OK: ${htmlFiles.length} HTML files (${indexable.length} indexable), ${indexable.length} sitemap URLs, base "${basePath}", site "${siteUrl}", ads ${adsEnabled ? `enabled (loader on content pages, live guide slot ${hasSlot ? 'configured' : 'not configured yet'})` : 'disabled'}, dist ${(distSize / 1024 / 1024).toFixed(1)} MB.`,
 );

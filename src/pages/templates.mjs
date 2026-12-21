@@ -69,12 +69,17 @@ export function faqJsonLd(faqs) {
   };
 }
 
+// Content pages carry the official AdSense loader (site verification and
+// Google Auto ads): homepage, converter pages, guides index and guide articles.
+// Utility pages (About, Contact, legal, licenses, 404) never load it.
+const ADSENSE_LOADER_PAGES = new Set(['home', 'converter', 'guides', 'guide']);
+
 function adsenseHead(page, ctx) {
   const ads = ctx.adsConfig;
   if (!ads.enabled || !isValidPublisherId(ads.client)) return '';
-  // The AdSense loader runs on the homepage (for site verification) and on
-  // eligible pages that may request ad units. It never runs on other pages.
-  if (page.pageId !== 'home' && !isAdEligible(ads, page.pageId)) return '';
+  // The loader runs on content pages, plus any page explicitly made eligible
+  // for ad units through VITE_ADS_ELIGIBLE_PAGES.
+  if (!ADSENSE_LOADER_PAGES.has(page.pageId) && !isAdEligible(ads, page.pageId)) return '';
   const client = ads.client.trim();
   return `
   <meta name="google-adsense-account" content="${escapeHtml(client)}">

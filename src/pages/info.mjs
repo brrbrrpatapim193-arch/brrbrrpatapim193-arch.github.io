@@ -38,7 +38,7 @@ function buildAbout(ctx) {
 
       <h2>What we optimize for</h2>
       <ul>
-        <li><strong>Privacy:</strong> local processing by default, system fonts, self-hosted libraries, and no analytics. Google AdSense loads only on the homepage and guide articles — never on converter pages.</li>
+        <li><strong>Privacy:</strong> local processing by default, system fonts, self-hosted libraries, and no analytics. The Google AdSense loader runs on content pages (homepage, converter pages, and guides) but not on About, Contact, legal, licenses, or 404 pages.</li>
         <li><strong>Clarity:</strong> descriptive labels, accessible controls, real error messages, and documentation of what each tool can and cannot do.</li>
         <li><strong>Fast first load:</strong> heavy engines such as FFmpeg.wasm and PDF.js are loaded only on the pages that need them.</li>
         <li><strong>Responsive design:</strong> layouts that work on phones, tablets, and desktops, with a light and dark theme.</li>
@@ -171,7 +171,7 @@ function buildPrivacy(ctx) {
     })}
     <div class="info-panel prose">
       <div class="callout">
-        <p><strong>Advertising status:</strong> FileFlow Tools uses Google AdSense (publisher ID <code>ca-pub-2574383969944856</code>) to support hosting. The AdSense loader runs on the homepage and on guide articles only, and ad units appear only on guide articles. See Section 5 for details.</p>
+        <p><strong>Advertising status:</strong> FileFlow Tools uses Google AdSense (publisher ID <code>ca-pub-2574383969944856</code>) to support hosting. The AdSense loader runs on the homepage, converter pages, and guides; ad units placed directly by FileFlow Tools appear only on guide articles. See Section 5 for details.</p>
       </div>
 
       <h2>1. Overview</h2>
@@ -191,12 +191,12 @@ function buildPrivacy(ctx) {
       <p>The only information stored on your device by FileFlow Tools is a theme preference: the key <code>ff-theme</code> in your browser's local storage, containing either "light" or "dark". It is used to remember your appearance choice and is never transmitted to us. You can remove it by clearing site data in your browser.</p>
 
       <h2>4. Hosting and server logs</h2>
-      <p>This site is designed to be hosted as a static website on GitHub Pages (or a comparable static host). Like most hosting providers, GitHub may automatically process technical information when serving pages, such as IP address, browser user agent, requested URL, referring page, and timestamps, for security, reliability, and abuse prevention. That processing is governed by the hosting provider's own privacy policy, not by FileFlow Tools. We do not receive or combine those logs to identify individual visitors.</p>
-      <p>If the site owner deploys on a different host or adds a custom domain with extra services (for example, a CDN with analytics), this section must be updated to name that provider.</p>
+      <p>This site is hosted as a static website on GitHub Pages and Netlify. Like most hosting providers, GitHub and Netlify may automatically process technical information when serving pages, such as IP address, browser user agent, requested URL, referring page, and timestamps, for security, reliability, and abuse prevention. That processing is governed by the hosting providers' own privacy policies, not by FileFlow Tools. We do not receive or combine those logs to identify individual visitors.</p>
+      <p>If the site is later deployed on a different host or adds a custom domain with extra services (for example, a CDN with analytics), this section will be updated to name that provider.</p>
 
       <h2>5. Advertising (Google AdSense)</h2>
       <p>FileFlow Tools displays advertising through Google AdSense to support hosting and development. The site's AdSense publisher ID is <code>ca-pub-2574383969944856</code>.</p>
-      <p>The AdSense loader script runs on the homepage and on guide articles only. Ad units appear only on guide articles that contain original informational content. Ads are never placed on converter pages or next to file selection, conversion, or download controls, and the AdSense script is not loaded on converter pages.</p>
+      <p>The AdSense loader script runs on the site's content pages: the homepage, the five converter pages, the guides index, and the guide articles. It is not loaded on the About, Contact, Privacy Policy, Terms of Use, Licenses, or 404 pages. Google Auto ads may use the loader to place ads on these content pages; ad units placed directly by FileFlow Tools appear only on guide articles that contain original informational content, and are never placed next to file selection, conversion, or download controls.</p>
       <p>When ads are displayed, Google and its advertising partners may use cookies, local storage, device identifiers, and IP addresses to deliver, measure, and — where you consent — personalize ads:</p>
       <ul>
         <li>Google's use of advertising data is described in Google's Privacy &amp; Terms at <a href="https://policies.google.com/technologies/partner-sites" rel="noopener noreferrer" target="_blank">policies.google.com/technologies/partner-sites</a> and <a href="https://policies.google.com/privacy" rel="noopener noreferrer" target="_blank">policies.google.com/privacy</a>.</li>
@@ -237,7 +237,7 @@ function buildPrivacy(ctx) {
     entry: 'info',
     title: 'Privacy Policy – FileFlow Tools',
     description:
-      'How FileFlow Tools handles your files, what is processed locally, and what hosting, analytics, and advertising practices apply, including Google AdSense on guide articles.',
+      'How FileFlow Tools handles your files, what is processed locally, and what hosting, analytics, and advertising practices apply, including Google AdSense on the site\'s content pages.',
     body,
     jsonLd: [
       breadcrumbJsonLd(
@@ -298,7 +298,7 @@ function buildTerms(ctx) {
       <p>The FileFlow Tools name, site design, interface, and original guide content are owned by the site owner and are protected by applicable law. You may link to any page and quote short excerpts of guides with clear attribution and a link back to the source. You may not republish large portions of the site's content, copy the design as your own product, or use the FileFlow Tools branding without permission. Open-source components remain under their respective licenses, listed on the <a href="{{base}}licenses/">licenses page</a>.</p>
 
       <h2>7. Third-party services and links</h2>
-      <p>The site is hosted on a third-party static hosting provider and displays advertising from Google AdSense on guide articles. Your use of those third-party services may be subject to their own terms and privacy policies. External links are provided for convenience; we do not control and are not responsible for third-party websites or content.</p>
+      <p>The site is hosted on third-party static hosting providers (GitHub Pages and Netlify) and displays advertising from Google AdSense on the site's content pages. Your use of those third-party services may be subject to their own terms and privacy policies. External links are provided for convenience; we do not control and are not responsible for third-party websites or content.</p>
 
       <h2>8. Disclaimer of warranties</h2>
       <p>FileFlow Tools is provided "as is" and "as available", without warranties of any kind, whether express, implied, or statutory, including implied warranties of merchantability, fitness for a particular purpose, accuracy, and non-infringement. We do not warrant that the site will be uninterrupted, secure, or error-free, that defects will be corrected, or that any conversion will be accurate, complete, or suitable for your needs. Some jurisdictions do not allow certain warranty exclusions, so parts of this section may not apply to you.</p>
@@ -397,7 +397,7 @@ function buildLicenses(ctx) {
       </ul>
 
       <h2>No external fonts, icons, or CDNs</h2>
-      <p>FileFlow Tools uses system fonts and original inline SVG icons. Conversion libraries and their workers are served from this same site, not from third-party CDNs. Google AdSense is used on this site: the AdSense script loads from Google on the homepage and on eligible guide articles only, never on converter pages.</p>
+      <p>FileFlow Tools uses system fonts and original inline SVG icons. Conversion libraries and their workers are served from this same site, not from third-party CDNs. Google AdSense is used on this site: the AdSense script loads from Google on the homepage, converter pages, and guide pages, and not on the About, Contact, legal, licenses, or 404 pages.</p>
     </div>
   </div>
 </section>`;

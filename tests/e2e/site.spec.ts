@@ -209,7 +209,7 @@ test.describe('Guides and informational pages', () => {
     expect(privacy).toContain('GitHub Pages');
     expect(privacy).toContain('Advertising (Google AdSense)');
     expect(privacy).toContain('ca-pub-2574383969944856');
-    expect(privacy).toContain('The AdSense loader script runs on the homepage and on guide articles only');
+    expect(privacy).toContain("The AdSense loader script runs on the site's content pages");
     expect(privacy).toContain('Google-certified consent management platform');
     expect(privacy).toContain('Analytics (none by default)');
     expect(privacy).toContain('Last updated');
